@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}  a { color: var(--accent); }
+</style>
 <title>Modern Forms Fan on HomeWorks QSX</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -171,7 +172,7 @@ figcaption { font-size: 0.82rem; color: var(--muted); }
   <ol>
     <li>Go to <span class="ui">Design &gt; link assignment</span>.</li>
     <li>Expand the processor and select its <span class="ui">Ethernet</span> link.</li>
-    <li>Tick the fan under <span class="ui">Assignable items</span>. It appears in the lower table with its address and port. The link showed room for five devices on our job.</li>
+    <li>Tick the fan under <span class="ui">Assignable items</span>. It appears in the lower table with its address and port. Each processor or gateway holds five Ethernet devices. For more fans, see <em>How many fans fit</em> in step 6.</li>
   </ol>
   <figure><img src="images/05-link-assignment.png" alt="Link assignment view with the fan on the processor's Ethernet link" loading="lazy"><figcaption>The fan assigned to the processor's Ethernet link.</figcaption></figure>
 </section>
@@ -242,7 +243,19 @@ figcaption { font-size: 0.82rem; color: var(--muted); }
       <tr><td>Its own pair of variables</td><td>Each fan keeps its own count. Name them by room, for example <em>Primary Bedroom Fan Speed</em></td></tr>
     </tbody>
   </table></div>
-  <p>When programming a button, set the <span class="ui">in</span> list to the fan's room so you tick the right fan and the right variable. The processor's Ethernet link holds five devices. We have run it full, with five fans, so a sixth fan needs another route. Pico remotes can run the same buttons but have no LED.</p>
+  <p>When programming a button, set the <span class="ui">in</span> list to the fan's room so you tick the right fan and the right variable. Pico remotes can run the same buttons but have no LED.</p>
+
+  <h3>How many fans fit</h3>
+  <p>Each HomeWorks QSX processor or gateway has five Ethernet connections, and every Ethernet device uses one (<a href="https://assets.lutron.com/a/documents/048650.pdf">Lutron Application Note #650</a>, page 9). Other devices set up this way, such as an HVAC interface, count too.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Ethernet devices</th><th>Processors or gateways needed</th></tr></thead>
+    <tbody>
+      <tr><td>1 to 5</td><td>1</td></tr>
+      <tr><td>6 to 10</td><td>2</td></tr>
+      <tr><td>11 to 15</td><td>3</td></tr>
+    </tbody>
+  </table></div>
+  <p>We have run one processor full, with five fans. We have not tested fans on a second processor or gateway, so try a button that controls fans on both before handing over the job.</p>
 
   <h3>Fan and light off with one press</h3>
   <p>A button press can send a fan only one command. Designer lists each Ethernet device once per press, so <em>Fan Off</em> and <em>Light Off</em> cannot both go on the same press. The command set therefore includes <em>All Off</em>, a single request that turns off the fan and its light together.</p>

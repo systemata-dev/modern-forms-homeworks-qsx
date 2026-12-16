@@ -20,7 +20,9 @@ and control their screen, do the Designer steps yourself and read each result ba
 - Not supported by Lutron or Modern Forms. A fan firmware update could break it. Modern Forms'
   supported Lutron route is its gateway.
 - HomeWorks QSX only. Not checked on RadioRA 3.
-- Local network only, and at most **five** Ethernet devices on a processor's Ethernet link.
+- Local network only, and at most **five** Ethernet devices per processor or gateway (Lutron Application
+  Note #650, page 9: https://assets.lutron.com/a/documents/048650.pdf). Other Ethernet devices, such as an
+  HVAC interface, use the same five.
 
 Never Save or Transfer for the person unless they ask. Tell them when the project is ready for it.
 
@@ -37,7 +39,9 @@ Ask for what is missing; do not guess addresses.
 | Light cycle | Default: Off, 100, 75, 50, 25, Off (starts bright, dims). Ask if they prefer starting dim. |
 | Designer version | Built on 26.8. |
 
-Count the fans. More than five on one processor does not fit.
+Count the fans plus any other Ethernet devices. Each processor or gateway holds five, so 6 to 10 need two
+and 11 to 15 need three. Fans on a second processor or gateway are documented by Lutron but not tested by
+us: say so, and test a button that controls fans on both before handover.
 
 ## 2. Test each fan from the network
 
@@ -73,7 +77,7 @@ Light Off, Light 25% / 50% / 75% / 100%, All Off (fan and light off in one reque
    default), then the command set. Set the command set **last** and read the row back; the choice can
    be lost if you edit the other cells after it.
 4. **Design > link assignment > Ethernet** (under the processor): tick each fan. The counter shows
-   n of 5.
+   n of 5. Put the sixth fan and up on another processor's or gateway's Ethernet link.
 
 ## 5. Designer: variables
 

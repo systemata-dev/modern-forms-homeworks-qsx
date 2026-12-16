@@ -55,7 +55,9 @@ generator in step 2.
 - **One-way.** The processor sends and does not listen. Keypads do not follow changes made from the
   Modern Forms app or remote.
 - **HomeWorks QSX only.** Not checked on RadioRA 3.
-- **Five fans per processor.** The processor's Ethernet link holds five devices.
+- **Five fans per processor or gateway.** Each has five Ethernet connections and every Ethernet device uses
+  one ([Lutron Application Note #650](https://assets.lutron.com/a/documents/048650.pdf), page 9). A second
+  processor or gateway adds five more. We have run one processor full but not tested a second.
 - **Local network only.** The processor must reach the fan's address, and the address must not change.
 - **The example project** opens in Designer 26.8 and 26.9 (26.9 offers to convert it) and has never been transferred to a processor. Its
   command set has all 17 commands, and its GLOBAL OFF button sends *All Off*.
